@@ -16,6 +16,24 @@ const formMessage = document.querySelector("#form-message");
 const emptyState = document.querySelector("#empty-state");
 const eventCount = document.querySelector("#event-count");
 const dateField = document.querySelector("#event-date");
+const themeToggle = document.querySelector("#theme-toggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
+  themeToggle.querySelector("[aria-hidden]").textContent = dark ? "☀" : "☾";
+  themeToggle.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+}
+
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("event-horizon-theme") || "light"; } catch {}
+setTheme(savedTheme === "dark" ? "dark" : "light");
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(nextTheme);
+  try { localStorage.setItem("event-horizon-theme", nextTheme); } catch {}
+});
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
