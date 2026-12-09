@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover and manage upcoming events with Event Horizon.">
+  <title>Event Horizon | Discover what's next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Event Horizon home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>event<span class="brand-light">horizon</span></span>
+    </a>
+    <a class="header-link" href="#events">Explore events <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MAKE ROOM FOR SOMETHING GREAT</p>
+        <h1 id="hero-title">Good things<br>happen <span>together.</span></h1>
+        <p class="hero-description">The best moments start with a date on the calendar. Find your next thing, or make one happen.</p>
+        <a class="hero-cta" href="#events">Find your next event <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front"><span class="art-tag">YOUR NEXT CHAPTER</span><span class="art-date">Any day<br>can be a good one.</span><span class="art-squiggle">↗</span></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+        <span class="art-note">Show up. Be there.</span>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-rule"></span><span>MAKE IT COUNT</span></div>
+    </section>
+
+    <section class="events-section" id="events" aria-labelledby="events-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</p><h2 id="events-title">On the <span>horizon.</span></h2></div>
+        <p class="section-intro">A little something for your calendar.<br>Pick your next favorite memory.</p>
+      </div>
+      <div class="events-toolbar">
+        <label class="search-box" for="search-events"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-events" type="search" placeholder="Search events or dates..." autocomplete="off"><kbd>/</kbd></label>
+        <p class="event-count" id="event-count" aria-live="polite"></p>
+      </div>
+      <div class="event-grid" id="event-list" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>No events match that search. Try another name or date.</p>
+    </section>
+
+    <section class="create-section" id="add-event" aria-labelledby="form-title">
+      <div class="create-copy"><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> GOT A GOOD IDEA?</p><h2 id="form-title">Put it on<br>the <span>calendar.</span></h2><p>Big plan or small get-together, every great event starts somewhere.</p><div class="create-doodle" aria-hidden="true">✳</div></div>
+      <form class="event-form" id="event-form" novalidate>
+        <div class="form-heading"><span class="form-step">01 / NEW EVENT</span><span class="form-star" aria-hidden="true">✳</span></div>
+        <div class="field"><label for="event-name">Event name <span>*</span></label><input id="event-name" name="eventName" type="text" placeholder="Give it a good name" required maxlength="80"></div>
+        <div class="field"><label for="event-date">Event date <span>*</span></label><input id="event-date" name="eventDate" type="date" required></div>
+        <div class="field"><label for="event-description">A few details <span>*</span></label><textarea id="event-description" name="eventDescription" rows="3" placeholder="What's the plan?" required maxlength="300"></textarea></div>
+        <p class="form-message" id="form-message" role="alert" aria-live="assertive"></p>
+        <button class="submit-button" type="submit">Add to the calendar <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+    <p class="bottom-note"><span>✳</span> LIFE IS BETTER WHEN IT'S SHARED <span>✳</span></p>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><span></span></span><span>event<span class="brand-light">horizon</span></span></a><p>Made for the moments that matter.</p><p class="copyright">© <span id="current-year"></span> Student Name <span class="footer-dot">●</span></p></footer>
+</body>
+</html>
